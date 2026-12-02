@@ -1,0 +1,22 @@
+[package]
+name = "tabletop-core"
+description = "Game-agnostic rules-engine core for turn-based games: the Game trait and a transactional engine."
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[dependencies]
+rand.workspace = true
+rand_chacha.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

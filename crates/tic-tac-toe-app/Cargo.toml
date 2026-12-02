@@ -1,0 +1,39 @@
+[package]
+name = "tic-tac-toe-app"
+description = "Tic-Tac-Toe executable with terminal and Bevy front ends, local and network play."
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "tic-tac-toe"
+path = "src/main.rs"
+# Its docs would overwrite the `tic_tac_toe` library docs (same output name).
+doc = false
+
+[dependencies]
+tabletop-core.workspace = true
+tabletop-session.workspace = true
+tabletop-net.workspace = true
+tabletop-menu.workspace = true
+tabletop-save.workspace = true
+tabletop-table.workspace = true
+tic-tac-toe.workspace = true
+clap.workspace = true
+rand.workspace = true
+bevy = { workspace = true, optional = true }
+
+[features]
+default = ["bevy"]
+# Graphical front end (`--ui bevy`). Disable with `--no-default-features` for a fast CLI-only build.
+bevy = ["dep:bevy"]
+
+[lints]
+workspace = true

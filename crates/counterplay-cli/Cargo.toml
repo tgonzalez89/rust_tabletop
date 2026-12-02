@@ -1,0 +1,32 @@
+[package]
+name = "counterplay-cli"
+description = "Counterplay in the terminal: play against the computer or host/join network games for 2-5 players."
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "counterplay"
+path = "src/main.rs"
+# Its docs would overwrite the `counterplay` library docs (same output name).
+doc = false
+
+[dependencies]
+counterplay.workspace = true
+tabletop-core.workspace = true
+tabletop-session.workspace = true
+tabletop-net.workspace = true
+tabletop-menu.workspace = true
+tabletop-save.workspace = true
+tabletop-table.workspace = true
+rand.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,27 @@
+[package]
+name = "counterplay"
+description = "Counterplay: a shedding card game for 2-5 players with timed, fair Cancel response windows."
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[dependencies]
+tabletop-core.workspace = true
+tabletop-session.workspace = true
+rand.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tabletop-net.workspace = true
+tabletop-testkit.workspace = true
+
+[lints]
+workspace = true

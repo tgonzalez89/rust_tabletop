@@ -1,0 +1,27 @@
+[package]
+name = "tic-tac-toe"
+description = "Tic-Tac-Toe rules and AI strategies built on the tabletop crates."
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[dependencies]
+tabletop-core.workspace = true
+tabletop-session.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tabletop-net.workspace = true
+tabletop-testkit.workspace = true
+
+[lints]
+workspace = true

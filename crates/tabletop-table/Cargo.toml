@@ -1,0 +1,22 @@
+[package]
+name = "tabletop-table"
+description = "A front end's seat at a running tabletop game: local or networked, with undo, requests, saving and a display model."
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[dependencies]
+tabletop-core.workspace = true
+tabletop-session.workspace = true
+tabletop-net.workspace = true
+tabletop-save.workspace = true
+
+[lints]
+workspace = true

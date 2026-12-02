@@ -1,0 +1,49 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug CLI game",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["build", "--bin", "tic-tac-toe"],
+        "filter": { "name": "tic-tac-toe", "kind": "bin" }
+      },
+      "args": ["--ui", "cli"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Debug Bevy game",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["build", "--bin", "tic-tac-toe"],
+        "filter": { "name": "tic-tac-toe", "kind": "bin" }
+      },
+      "args": ["--ui", "bevy"],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Debug engine tests",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--no-run", "-p", "tic-tac-toe", "--test", "engine"],
+        "filter": { "name": "engine", "kind": "test" }
+      },
+      "args": [],
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Debug session tests",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--no-run", "-p", "tic-tac-toe", "--test", "session"],
+        "filter": { "name": "session", "kind": "test" }
+      },
+      "args": [],
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}
