@@ -31,6 +31,8 @@ pub enum Happening<G: Game> {
 #[derive(Debug)]
 pub struct Model<G: Game> {
     view: Option<G::View>,
+    /// The latest view of each seat played here (they differ when the game hides things).
+    views: Vec<(G::Seat, G::View)>,
     status: Option<SeatStatus<G>>,
     active: Option<G::Seat>,
     seq: u64,
@@ -49,6 +51,7 @@ impl<G: Game> Default for Model<G> {
     fn default() -> Self {
         Self {
             view: None,
+            views: Vec::new(),
             status: None,
             active: None,
             seq: 0,
@@ -129,6 +132,12 @@ where
                     self.clock_base = Some((at, Instant::now()));
                 }
                 self.seq = self.seq.max(seq);
+                if let Some(seat) = source {
+                    match self.views.iter_mut().find(|(s, _)| *s == seat) {
+                        Some((_, latest)) => latest.clone_from(&view),
+                        None => self.views.push((seat, view.clone())),
+                    }
+                }
                 self.view = Some(view);
                 self.status = Some(status);
                 Some(Happening::State { source, events })
@@ -174,6 +183,17 @@ where
     #[must_use]
     pub const fn view(&self) -> Option<&G::View> {
         self.view.as_ref()
+    }
+
+    /// The latest view of `seat`, if it is played here. With several seats played here (a
+    /// hot-seat game), [`Model::view`] is whichever arrived last; use this to show each seat
+    /// only what it may see.
+    #[must_use]
+    pub fn view_of(&self, seat: G::Seat) -> Option<&G::View> {
+        self.views
+            .iter()
+            .find(|(s, _)| *s == seat)
+            .map(|(_, view)| view)
     }
 
     /// The latest status.
@@ -377,7 +397,7 @@ mod tests {
             seq,
             epoch: 0,
             at: Duration::from_secs(1),
-            view: 0,
+            view: u32::try_from(seq).unwrap_or_default(),
             events: Vec::new(),
             status: SeatStatus {
                 your_turn,
@@ -391,6 +411,18 @@ mod tests {
 
     fn notice(model: &mut Model<Count>, notice: Notice<u8>) {
         model.apply(Update::Notice(notice), Some(0));
+    }
+
+    #[test]
+    fn each_seat_keeps_its_own_view() {
+        let mut model = Model::<Count>::default();
+        model.apply(state(1, true, None, false), Some(0));
+        model.apply(state(2, false, None, false), Some(1));
+        model.apply(state(3, false, None, false), None);
+        assert_eq!(model.view_of(0), Some(&1));
+        assert_eq!(model.view_of(1), Some(&2));
+        assert_eq!(model.view(), Some(&3));
+        assert_eq!(model.view_of(2), None);
     }
 
     #[test]
